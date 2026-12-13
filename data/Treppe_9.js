@@ -1,0 +1,1 @@
+var json_Treppe_9 = {"type":"FeatureCollection","name":"Treppe_9","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"xy_coordinate_resolution":1e-06,"features":[{"type":"Feature","properties":{"fid":"1","name":"Treppe","hinweis":"noch offen"},"geometry":{"type":"Point","coordinates":[8.844949,49.823237]}}]}
