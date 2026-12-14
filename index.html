@@ -49,7 +49,7 @@
         <script src="data/Reinheimabgeblasst_2.js"></script>
         <script src="data/GemarkungenReinheim_3.js"></script>
         <script src="data/GemarkungUeberau_4.js"></script>
-        <script src="data/SchulwegWestVerbindungsweg_5.js"></script>
+        <script src="data/FuwegverbindungTreppe_5.js"></script>
         <script src="data/NichtalsSchulwegnutzen_6.js"></script>
         <script src="data/GefahrenstellenQuerungshinweise_7.js"></script>
         <script src="data/Gefahrenstellen_8.js"></script>
@@ -310,7 +310,7 @@
         });
         bounds_group.addLayer(layer_GemarkungUeberau_4);
         map.addLayer(layer_GemarkungUeberau_4);
-        function pop_SchulwegWestVerbindungsweg_5(feature, layer) {
+        function pop_FuwegverbindungTreppe_5(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2"><strong>Name</strong><br />' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -327,9 +327,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_SchulwegWestVerbindungsweg_5_0() {
+        function style_FuwegverbindungTreppe_5_0() {
             return {
-                pane: 'pane_SchulwegWestVerbindungsweg_5',
+                pane: 'pane_FuwegverbindungTreppe_5',
                 opacity: 1,
                 color: 'rgba(255,255,255,1.0)',
                 dashArray: '',
@@ -340,9 +340,9 @@
                 interactive: true,
             }
         }
-        function style_SchulwegWestVerbindungsweg_5_1() {
+        function style_FuwegverbindungTreppe_5_1() {
             return {
-                pane: 'pane_SchulwegWestVerbindungsweg_5',
+                pane: 'pane_FuwegverbindungTreppe_5',
                 opacity: 1,
                 color: 'rgba(0,158,115,1.0)',
                 dashArray: '',
@@ -353,20 +353,20 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_SchulwegWestVerbindungsweg_5');
-        map.getPane('pane_SchulwegWestVerbindungsweg_5').style.zIndex = 405;
-        map.getPane('pane_SchulwegWestVerbindungsweg_5').style['mix-blend-mode'] = 'normal';
-        var layer_SchulwegWestVerbindungsweg_5 = new L.geoJson.multiStyle(json_SchulwegWestVerbindungsweg_5, {
+        map.createPane('pane_FuwegverbindungTreppe_5');
+        map.getPane('pane_FuwegverbindungTreppe_5').style.zIndex = 405;
+        map.getPane('pane_FuwegverbindungTreppe_5').style['mix-blend-mode'] = 'normal';
+        var layer_FuwegverbindungTreppe_5 = new L.geoJson.multiStyle(json_FuwegverbindungTreppe_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_SchulwegWestVerbindungsweg_5',
-            layerName: 'layer_SchulwegWestVerbindungsweg_5',
-            pane: 'pane_SchulwegWestVerbindungsweg_5',
-            onEachFeature: pop_SchulwegWestVerbindungsweg_5,
-            styles: [style_SchulwegWestVerbindungsweg_5_0,style_SchulwegWestVerbindungsweg_5_1,]
+            dataVar: 'json_FuwegverbindungTreppe_5',
+            layerName: 'layer_FuwegverbindungTreppe_5',
+            pane: 'pane_FuwegverbindungTreppe_5',
+            onEachFeature: pop_FuwegverbindungTreppe_5,
+            styles: [style_FuwegverbindungTreppe_5_0,style_FuwegverbindungTreppe_5_1,]
         });
-        bounds_group.addLayer(layer_SchulwegWestVerbindungsweg_5);
-        map.addLayer(layer_SchulwegWestVerbindungsweg_5);
+        bounds_group.addLayer(layer_FuwegverbindungTreppe_5);
+        map.addLayer(layer_FuwegverbindungTreppe_5);
         function pop_NichtalsSchulwegnutzen_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -434,12 +434,12 @@
         function style_GefahrenstellenQuerungshinweise_7_0() {
             return {
                 pane: 'pane_GefahrenstellenQuerungshinweise_7',
-                opacity: 1,
-                color: 'rgba(215,25,28,0.6666666666666666)',
+                opacity: 0.85,
+                color: '#D7191C',
                 dashArray: '',
                 lineCap: 'round',
-                lineJoin: 'bevel',
-                weight: 2.0,
+                lineJoin: 'round',
+                weight: 3,
                 fillOpacity: 0,
                 interactive: false,
             }
@@ -580,6 +580,7 @@
         map.getPane('pane_Treppe_9').style.zIndex = 409;
         map.getPane('pane_Treppe_9').style['mix-blend-mode'] = 'normal';
         var layer_Treppe_9 = new L.geoJson.multiStyle(json_Treppe_9, {
+            styles: [],
             attribution: '',
             interactive: true,
             dataVar: 'json_Treppe_9',
@@ -651,6 +652,7 @@
         map.getPane('pane_UeberauerSchule_10').style.zIndex = 410;
         map.getPane('pane_UeberauerSchule_10').style['mix-blend-mode'] = 'normal';
         var layer_UeberauerSchule_10 = new L.geoJson.multiStyle(json_UeberauerSchule_10, {
+            styles: [],
             attribution: '',
             interactive: true,
             dataVar: 'json_UeberauerSchule_10',
@@ -674,15 +676,15 @@
         bounds_group.addLayer(layer_UeberauerSchule_10);
         map.addLayer(layer_UeberauerSchule_10);
         map.on("zoomend", function(e) {
-            if (map.getZoom() <= 19 && map.getZoom() >= 17) {
+            if (map.getZoom() <= 19 && map.getZoom() >= 18) {
                 map.addLayer(layer_GefahrenstellenQuerungshinweise_7);
-            } else if (map.getZoom() > 19 || map.getZoom() < 17) {
+            } else if (map.getZoom() > 19 || map.getZoom() < 18) {
                 map.removeLayer(layer_GefahrenstellenQuerungshinweise_7);
             }
         });
-            if (map.getZoom() <= 19 && map.getZoom() >= 17) {
+            if (map.getZoom() <= 19 && map.getZoom() >= 18) {
                 map.addLayer(layer_GefahrenstellenQuerungshinweise_7);
-            } else if (map.getZoom() > 19 || map.getZoom() < 17) {
+            } else if (map.getZoom() > 19 || map.getZoom() < 18) {
                 map.removeLayer(layer_GefahrenstellenQuerungshinweise_7);
             }
         // ---- Nachbearbeitung Schulwege Ueberau ----
@@ -711,9 +713,9 @@
             {label: '<img src="legend/UeberauerSchule_10.png" /> Ueberauer Schule', layer: layer_UeberauerSchule_10},
             {label: '<img src="legend/Treppe_9.png" /> Treppe', layer: layer_Treppe_9},
             {label: '<svg width="16" height="14" viewBox="0 0 30 27" style="vertical-align:middle"><path d="M15 1.5 L28.5 25.5 L1.5 25.5 Z" fill="#F39C12"/></svg> Gefahrenstellen', layer: layer_Gefahrenstellen_8},
-            {label: '<img src="legend/GefahrenstellenQuerungshinweise_7.png" /> Querungshinweise (ab Zoomstufe 17)', layer: layer_GefahrenstellenQuerungshinweise_7},
+            {label: '<img src="legend/GefahrenstellenQuerungshinweise_7.png" /> Querungshinweise (beim Hineinzoomen)', layer: layer_GefahrenstellenQuerungshinweise_7},
             {label: '<img src="legend/NichtalsSchulwegnutzen_6.png" /> Nicht als Schulweg nutzen', layer: layer_NichtalsSchulwegnutzen_6},
-            {label: '<img src="legend/SchulwegWestVerbindungsweg_5.png" /> Schulweg West – Verbindungsweg', layer: layer_SchulwegWestVerbindungsweg_5},]
+            {label: '<img src="legend/FuwegverbindungTreppe_5.png" /> Fußwegverbindung (Treppe)', layer: layer_FuwegverbindungTreppe_5},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -790,6 +792,7 @@
         });
         var i = 0;
         layer_Treppe_9.eachLayer(function(layer) {
+            if (!layer.options.icon) { return; }
             var context = {
                 feature: layer.feature,
                 variables: {}
@@ -803,6 +806,7 @@
         });
         var i = 0;
         layer_UeberauerSchule_10.eachLayer(function(layer) {
+            if (!layer.options.icon) { return; }
             var context = {
                 feature: layer.feature,
                 variables: {}
